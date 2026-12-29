@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB Директно свързване - Схема</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        svg {
+            width: 100%;
+            height: auto;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f7fafc;
+        }
+        .instructions {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .step {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .step h3 {
+            margin: 0 0 10px 0;
+            color: #2d3748;
+            font-size: 18px;
+        }
+        .step ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .step li {
+            color: #4a5568;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #fc8181;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .warning h3 {
+            margin: 0 0 10px 0;
+            color: #c53030;
+        }
+        .price-tag {
+            background: #c6f6d5;
+            border-left: 4px solid #48bb78;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .price-tag h2 {
+            margin: 0;
+            color: #2f855a;
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 USB Директно свързване към телефона</h1>
+        <p class="subtitle">Най-простата и евтина схема за въздушен монитор</p>
+
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background -->
+            <rect width="800" height="600" fill="#f7fafc"/>
+            
+            <!-- PMS5003 Sensor -->
+            <g id="pms5003">
+                <rect x="50" y="200" width="160" height="120" rx="10" fill="#4299e1" stroke="#3182ce" stroke-width="3"/>
+                <text x="130" y="230" text-anchor="middle" fill="white" font-size="20" font-weight="bold">PMS5003</text>
+                <text x="130" y="250" text-anchor="middle" fill="white" font-size="13">Въздушен сензор</text>
+                <text x="130" y="268" text-anchor="middle" fill="white" font-size="12">PM2.5 / PM10</text>
+                <text x="130" y="285" text-anchor="middle" fill="white" font-size="11">25-30 лв</text>
+                
+                <!-- Pins -->
+                <g id="pms-pins">
+                    <circle cx="80" cy="325" r="5" fill="#ffd700"/>
+                    <text x="80" y="345" text-anchor="middle" font-size="10">VCC</text>
+                    
+                    <circle cx="110" cy="325" r="5" fill="#000"/>
+                    <text x="110" y="345" text-anchor="middle" font-size="10">GND</text>
+                    
+                    <circle cx="140" cy="325" r="5" fill="#48bb78"/>
+                    <text x="140" y="345" text-anchor="middle" font-size="10">TX</text>
+                    
+                    <circle cx="170" cy="325" r="5" fill="#9f7aea"/>
+                    <text x="170" y="345" text-anchor="middle" font-size="10">RX</text>
+                </g>
+            </g>
+
+            <!-- Arrow 1 -->
+            <g id="arrow1">
+                <path d="M 210 260 L 280 260" stroke="#2d3748" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                <text x="245" y="250" text-anchor="middle" font-size="12" fill="#2d3748">5 wires</text>
+            </g>
+
+            <!-- CH340 USB Adapter -->
+            <g id="ch340">
+                <rect x="280" y="210" width="140" height="100" rx="10" fill="#fc8181" stroke="#f56565" stroke-width="3"/>
+                <text x="350" y="240" text-anchor="middle" fill="white" font-size="18" font-weight="bold">CH340</text>
+                <text x="350" y="258" text-anchor="middle" fill="white" font-size="12">USB-Serial</text>
+                <text x="350" y="275" text-anchor="middle" fill="white" font-size="11">3-5 лв ⭐</text>
+                
+                <!-- Pins left -->
+                <circle cx="285" cy="230" r="4" fill="#ffd700"/>
+                <text x="270" y="234" text-anchor="end" font-size="9">5V</text>
+                
+                <circle cx="285" cy="250" r="4" fill="#000"/>
+                <text x="270" y="254" text-anchor="end" font-size="9">GND</text>
+                
+                <circle cx="285" cy="270" r="4" fill="#48bb78"/>
+                <text x="270" y="274" text-anchor="end" font-size="9">RX</text>
+                
+                <circle cx="285" cy="290" r="4" fill="#9f7aea"/>
+                <text x="270" y="294" text-anchor="end" font-size="9">TX</text>
+
+                <!-- USB port right -->
+                <rect x="410" y="245" width="30" height="20" rx="3" fill="#2d3748"/>
+                <text x="425" y="258" text-anchor="middle" fill="white" font-size="8">USB</text>
+            </g>
+
+            <!-- Wires PMS to CH340 -->
+            <line x1="80" y1="325" x2="80" y2="360" stroke="#ffd700" stroke-width="3"/>
+            <line x1="80" y1="360" x2="250" y2="360" stroke="#ffd700" stroke-width="3"/>
+            <line x1="250" y1="360" x2="250" y2="230" stroke="#ffd700" stroke-width="3"/>
+            <line x1="250" y1="230" x2="280" y2="230" stroke="#ffd700" stroke-width="3"/>
+
+            <line x1="110" y1="325" x2="110" y2="370" stroke="#000" stroke-width="3"/>
+            <line x1="110" y1="370" x2="260" y2="370" stroke="#000" stroke-width="3"/>
+            <line x1="260" y1="370" x2="260" y2="250" stroke="#000" stroke-width="3"/>
+            <line x1="260" y1="250" x2="280" y2="250" stroke="#000" stroke-width="3"/>
+
+            <line x1="140" y1="325" x2="140" y2="380" stroke="#48bb78" stroke-width="3"/>
+            <line x1="140" y1="380" x2="270" y2="380" stroke="#48bb78" stroke-width="3"/>
+            <line x1="270" y1="380" x2="270" y2="270" stroke="#48bb78" stroke-width="3"/>
+            <line x1="270" y1="270" x2="280" y2="270" stroke="#48bb78" stroke-width="3"/>
+
+            <!-- Arrow 2 -->
+            <g id="arrow2">
+                <path d="M 440 260 L 510 260" stroke="#2d3748" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                <text x="475" y="250" text-anchor="middle" font-size="12" fill="#2d3748">Micro USB</text>
+            </g>
+
+            <!-- OTG Adapter -->
+            <g id="otg">
+                <rect x="510" y="230" width="120" height="60" rx="10" fill="#f6ad55" stroke="#dd6b20" stroke-width="3"/>
+                <text x="570" y="255" text-anchor="middle" fill="white" font-size="16" font-weight="bold">OTG</text>
+                <text x="570" y="273" text-anchor="middle" fill="white" font-size="11">Адаптер</text>
+                <text x="570" y="287" text-anchor="middle" fill="white" font-size="10">2-3 лв</text>
+            </g>
+
+            <!-- Arrow 3 -->
+            <g id="arrow3">
+                <path d="M 630 260 L 700 320" stroke="#2d3748" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                <text x="665" y="280" text-anchor="middle" font-size="12" fill="#2d3748">USB-C</text>
+            </g>
+
+            <!-- Phone -->
+            <g id="phone">
+                <rect x="650" y="320" width="100" height="180" rx="15" fill="#2d3748" stroke="#1a202c" stroke-width="3"/>
+                <rect x="660" y="340" width="80" height="140" rx="5" fill="#4299e1"/>
+                <text x="700" y="405" text-anchor="middle" fill="white" font-size="20">📱</text>
+                <text x="700" y="430" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Android</text>
+                <text x="700" y="448" text-anchor="middle" fill="white" font-size="11">Телефон</text>
+                
+                <!-- USB-C port -->
+                <rect x="690" y="505" width="20" height="8" rx="2" fill="#ffd700"/>
+            </g>
+
+            <!-- Optional Power Bank -->
+            <g id="powerbank">
+                <rect x="50" y="420" width="120" height="60" rx="10" fill="#48bb78" stroke="#38a169" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="110" y="445" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Power Bank</text>
+                <text x="110" y="463" text-anchor="middle" fill="white" font-size="10">(опционално)</text>
+                
+                <!-- Wire to PMS5003 -->
+                <line x1="110" y1="420" x2="110" y2="360" stroke="#48bb78" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="125" y="390" font-size="10" fill="#2f855a">за 5V</text>
+            </g>
+
+            <!-- Labels -->
+            <text x="400" y="180" text-anchor="middle" font-size="16" fill="#2d3748" font-weight="bold">СХЕМА НА СВЪРЗВАНЕ</text>
+
+            <!-- Arrow definition -->
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#2d3748"/>
+                </marker>
+            </defs>
+
+            <!-- Legend -->
+            <g id="legend">
+                <rect x="20" y="520" width="760" height="70" rx="10" fill="white" stroke="#e2e8f0" stroke-width="2"/>
+                
+                <text x="40" y="545" font-size="12" font-weight="bold" fill="#2d3748">ЛЕГЕНДА:</text>
+                
+                <line x1="120" y1="540" x2="150" y2="540" stroke="#ffd700" stroke-width="3"/>
+                <text x="160" y="545" font-size="11" fill="#4a5568">VCC (5V захранване)</text>
+                
+                <line x1="290" y1="540" x2="320" y2="540" stroke="#000" stroke-width="3"/>
+                <text x="330" y="545" font-size="11" fill="#4a5568">GND (земя)</text>
+                
+                <line x1="430" y1="540" x2="460" y2="540" stroke="#48bb78" stroke-width="3"/>
+                <text x="470" y="545" font-size="11" fill="#4a5568">TX/RX (данни)</text>
+                
+                <text x="40" y="570" font-size="11" fill="#718096">⚠️ TX от PMS5003 → RX на CH340 (кръстосано свързване!)</text>
+                <text x="40" y="585" font-size="11" fill="#718096">💡 Ако телефонът не дава достатъчно ток → използвай Power Bank за 5V</text>
+            </g>
+        </svg>
+
+        <div class="price-tag">
+            <h2>💰 ОБЩА ЦЕНА: 30-40 лв</h2>
+            <p style="margin: 5px 0 0 0; color: #2f855a;">
+                (PMS5003: 25-30 лв + CH340: 3-5 лв + OTG: 2-3 лв)
+            </p>
+        </div>
+
+        <div class="instructions">
+            <div class="step">
+                <h3>📦 Стъпка 1: Купи</h3>
+                <ul>
+                    <li>PMS5003 сензор с кабел</li>
+                    <li>CH340 USB-Serial адаптер</li>
+                    <li>USB OTG адаптер (Type-C)</li>
+                    <li>5 jumper wires (female-female)</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h3>🔧 Стъпка 2: Свържи</h3>
+                <ul>
+                    <li>VCC → VCC (жълт)</li>
+                    <li>GND → GND (черен)</li>
+                    <li>TX → RX (зелен)</li>
+                    <li>RX → TX (лилав) - не се използва</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h3>📱 Стъпка 3: Инсталирай</h3>
+                <ul>
+                    <li>React Native приложение</li>
+                    <li>USB Serial библиотека</li>
+                    <li>Свържи телефона с OTG</li>
+                    <li>Готово! 🎉</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ ВАЖНО!</h3>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                <li><strong>TX → RX:</strong> TX от PMS5003 отива към RX на CH340 (кръстосано!)</li>
+                <li><strong>5V захранване:</strong> PMS5003 трябва 5V. Ако телефонът не дава достатъчно → използвай power bank</li>
+                <li><strong>Провери OTG:</strong> Не всички телефони поддържат USB OTG. Провери преди да купуваш!</li>
+                <li><strong>Android само:</strong> iOS НЕ поддържа USB OTG за трети страни устройства</li>
+            </ul>
+        </div>
+
+        <div style="background: #f0fff4; border-left: 4px solid #48bb78; padding: 20px; margin: 20px 0; border-radius: 10px;">
+            <h3 style="margin: 0 0 10px 0; color: #2f855a;">✅ ПРЕДИМСТВА</h3>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="color: #2f855a; margin: 5px 0;">💰 <strong>Много евтино</strong> - 30-40 лв вместо 150-300 лв</li>
+                <li style="color: #2f855a; margin: 5px 0;">⚡ <strong>Директно свързване</strong> - без ESP32, без Bluetooth</li>
+                <li style="color: #2f855a; margin: 5px 0;">🔧 <strong>Лесно сглобяване</strong> - 5 минути, без запояване</li>
+                <li style="color: #2f855a; margin: 5px 0;">📊 <strong>Точни данни</strong> - PM2.5, PM10, AQI</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
